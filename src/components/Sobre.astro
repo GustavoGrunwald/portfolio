@@ -1,0 +1,70 @@
+---
+import { url } from "../utils/url";
+import Botao from "./Botao.astro";
+
+const tecnologias = [
+  "JavaScript",
+  "TypeScript",
+  "Python",
+  "Java",
+  "PHP",
+  "React",
+  "Next.js",
+  "Astro",
+  "Tailwind CSS",
+  "Node.js",
+  "Laravel",
+  "Flutter",
+  "PostgreSQL",
+  "MySQL",
+  "Git",
+  "GitHub",
+];
+---
+
+<section
+  id="sobre"
+  class="grid gap-8 border-t border-borda py-16 md:py-32 lg:grid-cols-3"
+>
+  <h2 class="text-4xl font-bold">Sobre</h2>
+
+  <div class="lg:col-span-2">
+    <div class="max-w-prose space-y-4 text-lg">
+      <p>
+        Desenvolvedor em Curitiba e estudante do Técnico
+        Integrado em Informática no IFPR, com conclusão prevista para 2027.
+      </p>
+      <p>
+        O trabalho vai de sites para empresas a sistemas que reduzem tarefas
+        manuais. Entre os projetos estão o site da NossaCozinha, que passa de
+        1.000 acessos por dia, um app de orçamentos em PDF usado por diferentes
+        carpintarias e uma automação que cria e publica vídeos de quiz. A
+        experiência também inclui suporte técnico, com registro de domínios,
+        backup de e-mails e manutenção de computadores.
+      </p>
+      <p>
+        Fora da programação, é cofundador e coordenador do JUMP, um grupo com
+        mais de 60 jovens, onde planeja encontros semanais e eventos e organiza
+        a equipe. Também fez um intercâmbio de um mês na Itália e, para pagar a
+        viagem, produziu e vendeu doces artesanais. Tem inglês avançado e
+        italiano intermediário.
+      </p>
+      <p>
+        Busca oportunidades na área de TI, com disponibilidade à tarde.
+      </p>
+    </div>
+
+    <h3 class="mt-12 mb-4 text-2xl font-bold">Tecnologias</h3>
+    <ul class="grid grid-cols-2 gap-x-8 border-t border-borda font-mono text-xs">
+      {tecnologias.map((tecnologia) => (
+        <li class="border-b border-borda py-3">{tecnologia}</li>
+      ))}
+    </ul>
+
+    <div class="mt-12">
+      <Botao href={url("/curriculo.pdf")} download>
+        Baixar currículo
+      </Botao>
+    </div>
+  </div>
+</section>

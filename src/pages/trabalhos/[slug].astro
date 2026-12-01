@@ -1,0 +1,104 @@
+---
+import Botao from "../../components/Botao.astro";
+import LinkTexto from "../../components/LinkTexto.astro";
+import { projetos } from "../../data/projetos";
+import Layout from "../../layouts/Layout.astro";
+import { url } from "../../utils/url";
+
+export function getStaticPaths() {
+  return projetos.map((projeto) => ({
+    params: { slug: projeto.slug },
+    props: { projeto },
+  }));
+}
+
+const { projeto } = Astro.props;
+const ficha = [
+  { nome: "Tipo", valor: projeto.tipo },
+  { nome: "Ano", valor: projeto.ano },
+  { nome: "Status", valor: projeto.status },
+];
+
+const detalhes = [
+  { nome: "Problema", valor: projeto.problema },
+  { nome: "Solução", valor: projeto.solucao },
+  { nome: "Resultado", valor: projeto.resultado },
+];
+---
+
+<Layout
+  titulo={`${projeto.nome} · Gustavo Grunwald`}
+  descricao={projeto.solucao}
+>
+  <article class="pt-8 pb-24 md:pb-32">
+    <LinkTexto href={url("/#trabalhos")}>Voltar aos trabalhos</LinkTexto>
+
+    <h1 class="my-12 text-4xl leading-none font-black wrap-break-word sm:text-7xl xl:text-9xl">
+      {projeto.nome}
+    </h1>
+
+    <div class="grid gap-8 lg:grid-cols-3">
+      <dl class="border-t border-borda font-mono text-xs">
+        {ficha.map((item) => (
+          <div class="grid grid-cols-2 gap-4 border-b border-borda py-3">
+            <dt class="text-texto-suave">{item.nome}</dt>
+            <dd>{item.valor}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="lg:col-span-2">
+        <div class="relative border border-borda">
+          <img
+            src={url(projeto.imagem)}
+            alt={`Print do projeto ${projeto.nome}`}
+            class="aspect-video w-full object-cover"
+          />
+
+          {projeto.video && (
+            <video
+              src={url(projeto.video)}
+              aria-label={`Vídeo do projeto ${projeto.nome}`}
+              autoplay
+              muted
+              playsinline
+              controls
+              onended="this.remove()"
+              onerror="this.remove()"
+              class="absolute inset-0 h-full w-full bg-card object-cover motion-reduce:hidden"
+            />
+          )}
+        </div>
+
+        <dl class="mt-12 border-t border-borda">
+          {detalhes.map((item) => (
+            <div class="grid gap-2 border-b border-borda py-6 md:grid-cols-4 md:gap-8">
+              <dt class="text-texto-suave">{item.nome}</dt>
+              <dd class="text-lg md:col-span-3">{item.valor}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <ul
+          aria-label="Tecnologias usadas"
+          class="mt-8 flex flex-wrap gap-2 font-mono text-xs"
+        >
+          {projeto.stack.map((tecnologia) => (
+            <li class="border border-borda bg-card px-3 py-2">{tecnologia}</li>
+          ))}
+        </ul>
+
+        <div class="mt-12 flex flex-wrap gap-4">
+          {projeto.linkOnline && (
+            <Botao href={projeto.linkOnline}>Ver online</Botao>
+          )}
+          {projeto.linkGithub && (
+            <Botao href={projeto.linkGithub} contorno>
+              Código no GitHub
+            </Botao>
+          )}
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

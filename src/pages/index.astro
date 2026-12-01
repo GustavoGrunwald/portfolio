@@ -1,7 +1,17 @@
 ---
+import Contato from "../components/Contato.astro";
+import Inicio from "../components/Inicio.astro";
+import Sobre from "../components/Sobre.astro";
+import Trabalhos from "../components/Trabalhos.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Meu Portfólio">
-  <h1 class="text-4xl font-bold text-blue-500">Funcionou!</h1>
+<Layout
+  titulo="Gustavo Grunwald · Portfólio"
+  descricao="Portfólio de Gustavo Grunwald, de Curitiba: projetos, experiências e contato."
+>
+  <Inicio />
+  <Trabalhos />
+  <Sobre />
+  <Contato />
 </Layout>

@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+@theme {
+  --color-fundo: #111111;
+  --color-card: #1E1E1E;
+  --color-borda: #2A2A2A;
+  --color-destaque: #F5C400;
+  --color-texto: #EDEDE8;
+  --color-texto-suave: #8A8A85;
+
+  --font-titulo: "Big Shoulders Display", sans-serif;
+  --font-texto: "Hanken Grotesk", sans-serif;
+  --font-mono: "Martian Mono", monospace;
+
+  --animate-piscar: piscar 1s step-end infinite;
+
+  @keyframes piscar {
+    50% { visibility: hidden; }
+  }
+}
+
+@layer base {
+  body { @apply bg-fundo text-texto font-texto; }
+  h1, h2, h3 { @apply font-titulo uppercase; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-destaque);
+    outline-offset: 4px;
+  }
+}

@@ -1,0 +1,14 @@
+---
+import { projetos } from "../data/projetos";
+import ProjetoItem from "./ProjetoItem.astro";
+---
+
+<section id="trabalhos" class="border-t border-borda py-16 md:py-32">
+  <h2 class="mb-8 text-4xl font-bold">Trabalhos</h2>
+
+  <ol class="grid gap-6 sm:grid-cols-2 lg:block">
+    {projetos.map((projeto) => (
+      <ProjetoItem projeto={projeto} />
+    ))}
+  </ol>
+</section>

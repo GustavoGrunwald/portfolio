@@ -1,43 +1,29 @@
-# Astro Starter Kit: Minimal
+# Portfólio de Gustavo Grunwald
+
+Site em Astro e Tailwind CSS v4, publicado no GitHub Pages:
+https://gustavogrunwald.github.io/portfolio/
+
+## Rodar no computador
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Abra o endereço que aparecer no terminal, com `/portfolio` no final.
 
-## 🚀 Project Structure
+## Onde editar
 
-Inside of your Astro project, you'll see the following folders and files:
+- `src/data/site.ts`: e-mail, GitHub e LinkedIn
+- `src/data/projetos.ts`: textos, tecnologias e links dos projetos
+- `src/components/Inicio.astro`: informações abaixo do nome
+- `src/components/Sobre.astro`: textos e tecnologias
+- `public/projetos/`: imagens e vídeos dos projetos (atualize os caminhos em `projetos.ts`)
+- `public/curriculo.pdf`: currículo
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Publicar
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Cada push na branch `main` publica o site pelo GitHub Actions. Em
+**Settings → Pages → Source**, deixe **GitHub Actions** selecionado.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+O `base` em `astro.config.mjs` precisa ser igual ao nome do repositório.

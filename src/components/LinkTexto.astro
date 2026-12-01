@@ -1,0 +1,16 @@
+---
+interface Props {
+  href: string;
+  download?: boolean;
+}
+
+const { href, download } = Astro.props;
+---
+
+<a
+  href={href}
+  download={download}
+  class="inline-block py-2 underline underline-offset-4 transition-colors hover:text-destaque"
+>
+  <slot />
+</a>

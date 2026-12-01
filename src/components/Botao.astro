@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  download?: boolean;
+  contorno?: boolean;
+}
+
+const { href, download, contorno = false } = Astro.props;
+---
+
+<a
+  href={href}
+  download={download}
+  class:list={[
+    "inline-block border px-5 py-3 font-medium transition-colors",
+    contorno
+      ? "border-texto-suave hover:border-destaque hover:text-destaque"
+      : "border-destaque bg-destaque text-fundo hover:border-texto hover:bg-texto",
+  ]}
+>
+  <slot />
+</a>

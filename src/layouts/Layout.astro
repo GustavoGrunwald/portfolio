@@ -1,17 +1,37 @@
 ---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { url } from "../utils/url";
 import "../styles/global.css";
 
-const { title = "Meu Portfólio" } = Astro.props;
+interface Props {
+  titulo: string;
+  descricao: string;
+}
+
+const { titulo, descricao } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-pt-20">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <meta name="description" content={descricao} />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Hanken+Grotesk:wght@400;500&family=Martian+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <title>{titulo}</title>
   </head>
   <body>
-    <slot />
+    <Header />
+    <main class="mx-auto max-w-7xl px-5 md:px-10">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+import LinkTexto from "./LinkTexto.astro";
+---
+
+<section
+  id="contato"
+  class="grid gap-8 border-t border-borda py-16 md:py-32 lg:grid-cols-3"
+>
+  <h2 class="text-4xl font-bold">Contato</h2>
+
+  <div class="lg:col-span-2">
+    <p class="font-titulo text-2xl font-bold text-destaque md:text-6xl">
+      {site.email}
+    </p>
+
+    <div class="mt-8 flex gap-6">
+      <LinkTexto href={site.github}>GitHub</LinkTexto>
+      <LinkTexto href={site.linkedin}>LinkedIn</LinkTexto>
+    </div>
+  </div>
+</section>

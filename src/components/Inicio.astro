@@ -1,0 +1,66 @@
+---
+import { site } from "../data/site";
+import { url } from "../utils/url";
+import Botao from "./Botao.astro";
+import Cursor from "./Cursor.astro";
+
+const infos = [
+  { nome: "Local", valor: "Santa Felicidade, Curitiba" },
+  { nome: "Estudo", valor: "Técnico em Informática, IFPR" },
+  { nome: "Busca", valor: "Oportunidades em TI" },
+  { nome: "E-mail", valor: site.email },
+];
+
+const links = [
+  { nome: "GitHub", href: site.github },
+  { nome: "LinkedIn", href: site.linkedin },
+];
+---
+
+<section class="pt-16 pb-24 md:pt-24 md:pb-32">
+  <h1 class="text-[20vw] leading-none font-black lg:text-[13rem]">
+    Gustavo
+    <br />
+    Grunwald
+    <Cursor class="absolute ml-2 h-[0.9em] w-1 lg:w-3" />
+  </h1>
+
+  <div class="mt-12 grid gap-12 border-t border-borda pt-8 lg:grid-cols-3 lg:gap-8">
+    <div class="flex flex-wrap items-start gap-4 lg:col-span-2">
+      <Botao href={url("/#trabalhos")}>Ver trabalhos</Botao>
+      <Botao href={url("/curriculo.pdf")} download contorno>
+        Baixar currículo
+      </Botao>
+    </div>
+
+    <div class="font-mono text-xs">
+      <dl>
+        {infos.map((info) => (
+          <div class="grid grid-cols-3 gap-4 border-b border-borda py-3 first:pt-0">
+            <dt class="text-texto-suave">{info.nome}</dt>
+            <dd class="col-span-2">{info.valor}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul class="mt-4 flex flex-wrap gap-x-6">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="group inline-flex gap-2 py-2 transition-colors hover:text-destaque"
+            >
+              {link.nome}
+              <span
+                aria-hidden="true"
+                class="text-destaque transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+              >
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

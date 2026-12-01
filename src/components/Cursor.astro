@@ -1,0 +1,15 @@
+---
+interface Props {
+  class: string;
+}
+
+const { class: classe } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    "inline-block animate-piscar bg-destaque motion-reduce:animate-none",
+    classe,
+  ]}
+></span>
