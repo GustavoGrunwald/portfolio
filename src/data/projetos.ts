@@ -33,6 +33,47 @@ export const projetos: Projeto[] = [
     linkOnline: "https://nossacozinha.com.br",
   },
   {
+    slug: "metaqsms",
+    nome: "MetaQSMS",
+    tipo: "Web",
+    ano: 2026,
+    problema:
+      "A empresa precisava reunir e divulgar seus serviços de QSMS (qualidade, segurança, meio ambiente e saúde) em um site com domínio próprio. Como ela oferece de aluguel de equipamentos a treinamentos e projetos, o cliente precisava encontrar cada opção com facilidade.",
+    solucao:
+      "Site com páginas para aluguel de equipamentos, treinamentos, serviços, projetos e terceirização. O catálogo de equipamentos é separado por área, e a página de treinamentos destaca as normas regulamentadoras (NRs) atendidas. Os itens do catálogo têm um botão de orçamento que abre o WhatsApp com a mensagem pronta.",
+    resultado:
+      "O cliente vê tudo o que a empresa oferece em um só lugar e pede orçamento em poucos cliques, sem escrever a mensagem do zero. A empresa já recebe o contato sabendo qual item ou serviço ele procura, e a conversa começa direto pelo orçamento. O domínio próprio também dá uma imagem mais profissional à marca.",
+    stack: ["Astro", "Tailwind CSS"],
+    status: "No ar",
+    imagem: "/projetos/metaqsms.webp",
+    video: "/projetos/metaqsms.mp4",
+    linkOnline: "https://metaqsms.com.br",
+  },
+  {
+    slug: "app-de-orcamentos",
+    nome: "App de orçamentos",
+    tipo: "Web",
+    ano: 2025,
+    problema:
+      "Nas carpintarias, os orçamentos eram feitos à mão, um por um. Era preciso escrever os itens, somar os valores e montar o documento de novo para cada cliente, o que tomava muito tempo.",
+    solucao:
+      "App em que o orçamento é preenchido direto na folha, com itens, preços, desconto, forma de pagamento e observações. Ele soma os valores, divide as páginas e gera um PDF igual ao que aparece na tela. No celular, o PDF já abre a opção de compartilhar. O histórico separa os orçamentos por cliente e tem busca por nome, e o rascunho não se perde se a página for recarregada.",
+    resultado:
+      "Usado por diferentes carpintarias, o app acabou com o trabalho de somar valores e montar cada orçamento à mão. O cliente recebe um PDF padronizado com a logo da empresa, que pode ser enviado direto do celular. Também ficou mais fácil achar um orçamento antigo e mudar só o necessário, sem começar do zero.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma",
+      "PostgreSQL",
+      "jsPDF",
+    ],
+    status: "Em uso",
+    imagem: "/projetos/app-de-orcamentos.webp",
+    video: "/projetos/app-de-orcamentos.mp4",
+    linkGithub: "https://github.com/GustavoGrunwald/CarpintariaSaoFrancisco",
+  },
+  {
     slug: "aestheticcar",
     nome: "AestheticCar",
     tipo: "Web",
@@ -47,23 +88,6 @@ export const projetos: Projeto[] = [
     status: "No ar",
     imagem: "/projetos/aestheticcar.webp",
     video: "/projetos/aestheticcar.mp4",
-  },
-  {
-    slug: "app-de-orcamentos",
-    nome: "App de orçamentos",
-    tipo: "Web",
-    ano: 2025,
-    problema:
-      "Nas carpintarias, os orçamentos eram feitos à mão, um por um. Era preciso escrever os itens, somar os valores e montar o documento de novo para cada cliente, o que tomava muito tempo.",
-    solucao:
-      "App em que o orçamento é preenchido direto na folha, com itens, preços, desconto, forma de pagamento e observações. Ele soma os valores, divide as páginas e gera um PDF igual ao que aparece na tela. No celular, o PDF já abre a opção de compartilhar. O histórico separa os orçamentos por cliente e tem busca por nome, e o rascunho não se perde se a página for recarregada.",
-    resultado:
-      "Usado por diferentes carpintarias, o app acabou com o trabalho de somar valores e montar cada orçamento à mão. O cliente recebe um PDF padronizado com a logo da empresa, que pode ser enviado direto do celular. Também ficou mais fácil achar um orçamento antigo e mudar só o necessário, sem começar do zero.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "jsPDF"],
-    status: "Em uso",
-    imagem: "/projetos/app-de-orcamentos.webp",
-    video: "/projetos/app-de-orcamentos.mp4",
-    linkGithub: "https://github.com/GustavoGrunwald/CarpintariaSaoFrancisco",
   },
   {
     slug: "brainchallenge",
@@ -98,23 +122,6 @@ export const projetos: Projeto[] = [
     imagem: "/projetos/auctionmotors.webp",
     video: "/projetos/auctionmotors.mp4",
     linkGithub: "https://github.com/AndriwArtista/AuctionMotors",
-  },
-  {
-    slug: "metaqsms",
-    nome: "MetaQSMS",
-    tipo: "Web",
-    ano: 2026,
-    problema:
-      "A empresa precisava reunir e divulgar seus serviços de QSMS (qualidade, segurança, meio ambiente e saúde) em um site com domínio próprio. Como ela oferece de aluguel de equipamentos a treinamentos e projetos, o cliente precisava encontrar cada opção com facilidade.",
-    solucao:
-      "Site com páginas para aluguel de equipamentos, treinamentos, serviços, projetos e terceirização. O catálogo de equipamentos é separado por área, e a página de treinamentos destaca as normas regulamentadoras (NRs) atendidas. Os itens do catálogo têm um botão de orçamento que abre o WhatsApp com a mensagem pronta.",
-    resultado:
-      "O cliente vê tudo o que a empresa oferece em um só lugar e pede orçamento em poucos cliques, sem escrever a mensagem do zero. A empresa já recebe o contato sabendo qual item ou serviço ele procura, e a conversa começa direto pelo orçamento. O domínio próprio também dá uma imagem mais profissional à marca.",
-    stack: ["Astro", "Tailwind CSS"],
-    status: "No ar",
-    imagem: "/projetos/metaqsms.webp",
-    video: "/projetos/metaqsms.mp4",
-    linkOnline: "https://metaqsms.com.br",
   },
   {
     slug: "pollapp",
